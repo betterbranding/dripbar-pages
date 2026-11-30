@@ -1439,6 +1439,7 @@ const BOOKING = { 'default': 'https://dominion.dripbarsanantonio.com/booking', '
   var NOTES_FIELD = ''; // when set, the booking notes string is also written to payload[NOTES_FIELD] (off at Dominion Creek: the notes go in the appointment description)
   var SLOT_STEP_MIN = CALS['tshape-body'].step;                           // set per calendar in pickCalendar()
   var DAYS_AHEAD = 60;
+  var BOOK_FROM = '2026-12-11'; // first bookable T-Shape day (Greg 11/30/26); earlier days never show
   var HOURS_MIN = [[600,900],[600,1080],[600,1080],[600,1080],[600,1080],[600,1080],[600,960]]; // store hours in minutes by getDay(); every calendar is filtered so the visit ends by closing
   var CUR_HRS = 0;
   var IMG = 'https://betterbranding.github.io/dripbar-pages/dominion-creek/site/assets/photos/tshape/';
@@ -1598,7 +1599,7 @@ const BOOKING = { 'default': 'https://dominion.dripbarsanantonio.com/booking', '
       var by = {};
       res.forEach(function(d){
         Object.keys(d).forEach(function(k){
-          if(k==='traceId' || !d[k] || !d[k].slots || !d[k].slots.length) return;
+          if(k==='traceId' || k<BOOK_FROM || !d[k] || !d[k].slots || !d[k].slots.length) return;
           var all = d[k].slots;
           if(CUR_HRS){ all = all.filter(function(iso){ var w = HOURS_MIN[new Date(iso.slice(0,10)+'T12:00:00Z').getUTCDay()]; var m = parseInt(iso.slice(11,13),10)*60+parseInt(iso.slice(14,16),10); return m>=w[0] && m+CUR_HRS<=w[1]; }); if(!all.length) return; }
           var kept = SLOT_STEP_MIN > 1 ? all.filter(function(iso){ return (parseInt(iso.slice(14,16),10) % SLOT_STEP_MIN)===0; }) : all;
