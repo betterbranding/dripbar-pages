@@ -873,6 +873,7 @@ h3{font-size:clamp(22px,2vw,27px);line-height:1.1;color:var(--teal)}
           <a href="/peptide-therapy">Peptide Therapy</a>
           <a href="/quickshots">Quickshots</a>
           <a href="/wellness-therapies">Wellness Therapies</a>
+          <a href="/t-shape">T-Shape 2</a>
         </div>
       </div>
       <div class="has-drop">
@@ -923,6 +924,7 @@ h3{font-size:clamp(22px,2vw,27px);line-height:1.1;color:var(--teal)}
     <a href="/peptide-therapy">Peptide Therapy</a>
     <a href="/quickshots">Quickshots</a>
     <a href="/wellness-therapies">Wellness Therapies</a>
+    <a href="/t-shape">T-Shape 2</a>
     <a class="btn btn-lime" href="https://newbraunfels.dripbarsanantonio.com/booking" data-book="general">Book Appointment</a>
     <a class="mphone" href="tel:+18307305304">Call: (830) 730-5304</a>
     <a class="mphone" href="sms:+18309710044">Text: (830) 971-0044</a>
@@ -1194,6 +1196,7 @@ h3{font-size:clamp(22px,2vw,27px);line-height:1.1;color:var(--teal)}
         <a href="/peptide-therapy">Peptide Therapy</a>
         <a href="/quickshots">Quickshots</a>
         <a href="/wellness-therapies">Wellness Therapies</a>
+        <a href="/t-shape">T-Shape 2</a>
         <a href="/functional-health">Functional Health</a>
       </div>
       <div class="links">
@@ -1305,6 +1308,7 @@ const BOOKING = { default: B, shield: B+'?service=shield',
 {id:'peptide',  label:'Peptide Therapy',            sub:'Consultation based plans',           icon:'bwi-vial',   c:'c-purple'},
 {id:'wellness', label:'Wellness Therapies',         sub:'Sauna, salt, red light, compression',     icon:'bwi-sun',    c:'c-orange'},
 {id:'functional', label:'Functional Health',          sub:'VO2 Max, DNA, and lab testing',     icon:'bwi-wave',   c:'c-lime'},
+{id:'tshape',   label:'T-Shape 2',                  sub:'Body, face, and lymphatic sessions',  icon:'bwi-spark',  c:'c-purple'},
 {id:'unsure',   label:'Help me decide',             sub:'Our team will guide you',            icon:'bwi-help',   c:'c-lime'}
   ];
   // type: drip | shot | consult | therapy | unsure ; ghl = option label in the calendar form's service dropdown ; cal = CALS key
@@ -1349,7 +1353,8 @@ const BOOKING = { default: B, shield: B+'?service=shield',
     compression: {"name":"Normatec Compression","type":"therapy","icon":"bwi-wave","reg":"Ask about pricing","blurb":"Compression boots for tired legs, $30 add-on with a drip","ghl":"","dur":"30 min","mins":30,"cal":"wellness"},
     vo2: {"name":"VO2 Max Testing","type":"therapy","icon":"bwi-wave","reg":"Ask about pricing","blurb":"PNOE breath analysis with our team","ghl":"","dur":"About 30 min","mins":30,"cal":"vo2"},
     dna: {"name":"DNA Genetic Testing","type":"consult","icon":"bwi-shield","reg":"Consult","note":"Priced by panel","blurb":"A short consult to choose the right panel","ghl":"","dur":"15 min","mins":15,"cal":"dna"},
-    labs: {"name":"Lab Testing","type":"call","icon":"bwi-phone","reg":"","blurb":"Scheduled by phone or text. Call (830) 730-5304 or text (830) 971-0044.","ghl":"","dur":"Call or text","mins":0,"cal":"iv"}
+    labs: {"name":"Lab Testing","type":"call","icon":"bwi-phone","reg":"","blurb":"Scheduled by phone or text. Call (830) 730-5304 or text (830) 971-0044.","ghl":"","dur":"Call or text","mins":0,"cal":"iv"},
+    tshape: {"name":"T-Shape 2","type":"link","href":"/t-shape#book","icon":"bwi-spark","reg":"","blurb":"Body, face, or lymphatic sessions. Book on the T-Shape page, where a first body or face visit includes a consultation.","ghl":"","dur":"Book on the T-Shape page","mins":0,"cal":"iv"}
   };
   var MAP = {
     energy: ["vitality","shot_vital","powerpack","debut","ala","shot_nad","shot_super","shot_strong","shot_b12"],
@@ -1361,6 +1366,7 @@ const BOOKING = { default: B, shield: B+'?service=shield',
     peptide: ["peptide"],
     wellness: ["redlight","sauna","halo","compression"],
     functional: ["vo2","dna","labs"],
+    tshape: ["tshape"],
     unsure: ["unsure"]
   };
   // Consults (GLP-1, peptide, etc.) always use their own calendar; the New Client Special calendar is for first drips only.
@@ -1466,9 +1472,10 @@ const BOOKING = { default: B, shield: B+'?service=shield',
     var g = goalById(state.goal);
     $('#goal-chip-txt').textContent = g.label;
     var ids = MAP[state.goal];
-    $('#svc-lede').textContent = state.goal==='unsure' ? 'No pressure. Book a quick screening slot and we will build your visit together.' : state.goal==='functional' ? 'Book VO2 Max testing or a DNA consult online. Lab testing is scheduled by phone or text.' : (state.goal==='weight'||state.goal==='peptide') ? 'These programs begin with a consultation so we can build a plan around you.' : 'Choose one. You can always adjust with our clinical team when you arrive.';
+    $('#svc-lede').textContent = state.goal==='unsure' ? 'No pressure. Book a quick screening slot and we will build your visit together.' : state.goal==='functional' ? 'Book VO2 Max testing or a DNA consult online. Lab testing is scheduled by phone or text.' : state.goal==='tshape' ? 'T-Shape 2 books on its own page, where you choose body, face, or lymphatic and tell us if it is your first visit.' : (state.goal==='weight'||state.goal==='peptide') ? 'These programs begin with a consultation so we can build a plan around you.' : 'Choose one. You can always adjust with our clinical team when you arrive.';
     $('#bw-services').innerHTML = ids.map(function(id){
       var s=S[id]; var wide = ids.length===1 ? ' wide':'';
+      if(s.type==='link') return '<a class="bw-svc bw-call'+wide+'" href="'+s.href+'"><span class="pic">'+picHTML(s)+'</span><span class="tx"><b>'+s.name+'</b><span class="blurb">'+s.blurb+'</span><span class="price"><span class="pill">Go to the T-Shape page</span></span></span></a>';
       if(s.type==='call') return '<a class="bw-svc bw-call'+wide+'" href="tel:+18307305304"><span class="pic">'+picHTML(s)+'</span><span class="tx"><b>'+s.name+'</b><span class="blurb">'+s.blurb+'</span><span class="price"><span class="pill">Tap to call</span></span></span></a>';
       return '<button type="button" class="bw-svc'+wide+(state.service===id?' is-sel':'')+'" data-svc="'+id+'"><span class="chk"><svg><use href="#bwi-check"/></svg></span><span class="pic">'+picHTML(s)+'</span><span class="tx"><b>'+s.name+'</b><span class="blurb">'+s.blurb+'</span><span class="price">'+priceHTML(s)+'</span></span></button>';
     }).join('');
@@ -1714,7 +1721,7 @@ const BOOKING = { default: B, shield: B+'?service=shield',
     var svc = q.get('service'), goal = q.get('goal'), first = q.get('first');
     if(svc==='glp1' || svc==='weightloss'){ svc=null; goal='weight'; }
     if(NEWCLIENT_CAL && (first==='yes'||first==='no')){ state.firstVisit=first; var fr=document.querySelector('input[name="first_visit"][value="'+first+'"]'); if(fr) fr.checked=true; var fb=document.getElementById('bw-newclient'); if(fb) fb.classList.add('answered'); }
-    if(svc && S[svc] && S[svc].type==='call'){ goal = Object.keys(MAP).filter(function(k){return MAP[k].indexOf(svc)>=0})[0]; svc = null; }
+    if(svc && S[svc] && (S[svc].type==='call' || S[svc].type==='link')){ goal = Object.keys(MAP).filter(function(k){return MAP[k].indexOf(svc)>=0})[0]; svc = null; }
     if(svc && S[svc]){
       var gid = (goal && MAP[goal] && MAP[goal].indexOf(svc)>=0) ? goal : Object.keys(MAP).filter(function(k){return MAP[k].indexOf(svc)>=0})[0];
       if(gid){ state.goal=gid; state.service=svc; $('[data-goal="'+gid+'"]',goalsEl).classList.add('is-sel'); $('#next1').disabled=false; $('#s1-sub').textContent=goalById(gid).label; $('#s2-sub').textContent=S[svc].name; renderServices(); updateSummary(); enterStep3(); }
