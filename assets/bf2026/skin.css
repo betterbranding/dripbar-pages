@@ -217,3 +217,4 @@ img[src*="6b23d118-466c-46ed-90c3-cbc8770cf343"]{height:72px !important;backgrou
  display:block;max-width:640px;box-sizing:border-box;margin:0 auto clamp(30px,6vw,70px);padding:8px clamp(24px,5vw,48px) clamp(34px,6vw,52px);background:#fff;color:#3a3a40;
  border-radius:0 0 30px 30px;font-family:'Poppins',Arial,sans-serif;font-size:16px;line-height:1.6;box-shadow:0 40px 90px -40px rgba(31,107,255,.6)}
 @media(max-width:767px){.c-store-product-detail::before,.c-store-cart::before,.c-store-checkout::before{margin-left:12px;margin-right:12px}.c-store-product-detail::after,.c-store-cart::after,.c-store-checkout::after{margin-left:12px;margin-right:12px}}
+#widget-floatingEstimator-mount{display:none !important} /* Cherry pay-over-time pill hidden while closed */
