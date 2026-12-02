@@ -350,6 +350,10 @@ html.pm-open,html.pm-open body{overflow:hidden}
 .card.cyber .tag{background:linear-gradient(90deg,#00e5ff,#ff2d8a);color:#fff}
 .card.cyber .save{background:linear-gradient(90deg,#ff2d8a,#00b8ff);color:#fff}
 </style>
+<style id="ended-css">
+/* 12/1/26 (Greg): after the sale ends, show only the hero text + footer */
+html.bf-ended .sec,html.bf-ended #bar,html.bf-ended #cartbar,html.bf-ended .cart-top,html.bf-ended .cd{display:none!important}
+</style>
 </head>
 <body>
 <div class="sky"></div><div class="aur a1"></div><div class="aur a2"></div>
@@ -619,7 +623,7 @@ html.pm-open,html.pm-open body{overflow:hidden}
  var cur=null,buys=[].slice.call(document.querySelectorAll('.buy'));
  buys.forEach(function(b){b.dataset.t=b.textContent});
  function setPhase(ph){
-  if(ph===cur)return;cur=ph;var p=P[ph];
+  if(ph===cur)return;cur=ph;var p=P[ph];document.documentElement.classList.toggle('bf-ended',ph==='ended');
   $('eyebrow').querySelector('span').textContent=p.eye;
   $('cdlabel').textContent=p.label;
   $('cd').style.display=p.target?'flex':'none';
