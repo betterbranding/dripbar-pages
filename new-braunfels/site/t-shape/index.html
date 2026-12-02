@@ -861,6 +861,25 @@ h3{font-size:clamp(22px,2vw,27px);line-height:1.1;color:var(--teal)}
 .ba-note{font-size:13px;color:rgba(255,255,255,.66);margin-top:24px;text-align:center}
 @media(max-width:760px){.ba-slide{flex-basis:100%}.ba-dots button{width:18px}.ba-slide figcaption{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.ba-track{transition:none!important}}
+
+/* ---------- t-shape pricing (Burleson launch-pricing cards; Mike's pricing 12/1/26) ---------- */
+.lp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.lp-card{background:var(--blue-soft);border:1px solid var(--divider);border-radius:22px;padding:24px 24px 26px;display:flex;flex-direction:column;gap:6px}
+.lp-row{display:flex;justify-content:space-between;align-items:center;font:600 12.5px/1 var(--pop);letter-spacing:.06em;text-transform:uppercase;color:var(--lime-dark)}
+.lp-card h3{margin-top:6px}
+.lp-price{display:flex;align-items:baseline;gap:12px;margin:2px 0 6px}
+.lp-price b{font:400 58px/1 var(--bebas);letter-spacing:1px;color:var(--teal)}
+.lp-price span{font:500 14px/1 var(--pop);color:var(--muted)}
+.lp-price s{text-decoration:line-through;text-decoration-thickness:2px}
+.lp-card p{font-size:14.5px;line-height:1.55}
+.lp-card ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+.lp-card li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.45}
+.lp-card li::before{content:"";position:absolute;left:2px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.lp-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:36px}
+.lp-fine{font-size:12.5px;line-height:1.6;color:var(--muted);max-width:860px;margin:22px auto 0;text-align:center}
+html:not(.lp-ended) [data-lp="off"],html.lp-ended [data-lp="on"]{display:none!important}
+@media(max-width:1000px){.lp-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.lp-price b{font-size:50px}.lp-card{padding:22px 18px}.lp-ctas .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -1009,6 +1028,43 @@ h3{font-size:clamp(22px,2vw,27px);line-height:1.1;color:var(--teal)}
     <div class="fact"><div class="isq"><span class="ic"><svg><use href="#i-users"/></svg></span></div><div><b>Consult included</b><span>Built into your first visit</span></div></div>
   </div>
 </section>
+<!-- PRICING (Mike's T-Shape pricing 12/1/26; Greg 12/2/26. Launch pricing switches to regular at 2026-12-19T00:00:00-06:00) -->
+<section class="pad" id="pricing" data-lp-end="2026-12-19T00:00:00-06:00">
+<script>(function(){var s=document.getElementById('pricing');if(s&&Date.now()>=Date.parse(s.getAttribute('data-lp-end')))document.documentElement.classList.add('lp-ended');})();</script>
+  <div class="shell">
+    <div class="cmp-head rv">
+      <div class="tag"><span data-lp="on">Launch Pricing</span><span data-lp="off">Pricing</span></div>
+      <h2><span data-lp="on">Launch pricing, starting at $99.</span><span data-lp="off">Simple pricing, per session.</span></h2>
+      <p class="lede"><span data-lp="on">Save up to $200 on your first T-Shape 2 session when you book by <b>Friday, December 18</b>. Your consultation is included.</span><span data-lp="off">Every price below is per session. Your consultation is built into your first Body Shaping or Face and Decollete visit.</span></p>
+    </div>
+    <div class="lp-grid">
+      <div class="lp-card rv">
+        <div class="lp-row"><span>Face</span><span data-lp="on">First visit</span><span data-lp="off">Per session</span></div>
+        <h3>Face and Decollete</h3>
+        <div class="lp-price" data-lp="on"><b>$99</b><span>Reg. <s>$249</s></span></div>
+        <div class="lp-price" data-lp="off"><b>$249</b><span>Per session</span></div>
+        <ul data-lp="on"><li>Consultation included</li><li>One Face and Decollete session</li></ul>
+        <ul data-lp="off"><li>Face, jawline, neck, and decollete</li><li>Your first visit includes a consultation</li></ul>
+      </div>
+      <div class="lp-card rv">
+        <div class="lp-row"><span>Body</span><span data-lp="on">First visit</span><span data-lp="off">Per session</span></div>
+        <h3>Body Shaping</h3>
+        <div class="lp-price" data-lp="on"><b>$149</b><span>Reg. <s>$349</s></span></div>
+        <div class="lp-price" data-lp="off"><b>$349</b><span>Per session</span></div>
+        <ul data-lp="on"><li>Consultation included</li><li>One Body Shaping session</li></ul>
+        <ul data-lp="off"><li>Abdomen, thighs, hips, arms, and more</li><li>Your first visit includes a consultation</li></ul>
+      </div>
+      <div class="lp-card rv">
+        <div class="lp-row"><span>Lymphatic</span><span>Per session</span></div>
+        <h3>Lymphatic Massage</h3>
+        <div class="lp-price"><b>$199</b><span>Per session</span></div>
+        <p>A 30-minute session to support circulation and help temporarily reduce swelling. Book it on its own, no consultation needed.</p>
+      </div>
+    </div>
+    <div class="lp-ctas"><a class="btn btn-lime" href="#book">Book Your First Visit</a><a class="btn btn-out" href="tel:+18307305304">Call (830) 730-5304</a></div>
+    <p class="lp-fine"><span data-lp="on">Launch pricing is for your first Body Shaping or Face and Decollete session, with the consultation included, when booked by Friday, December 18, 2026. </span>Prices are per session and apply at The DRIPBaR New Braunfels only. Your provider recommends a series and shares series options and pricing at your consultation. Individual results may vary.</p>
+  </div>
+</section>
 <!-- IS THIS YOU -->
 <section class="bg-soft pad">
   <div class="shell two">
@@ -1061,7 +1117,7 @@ h3{font-size:clamp(22px,2vw,27px);line-height:1.1;color:var(--teal)}
     <div class="cmp-head rv">
       <div class="tag on-blue">Sessions</div>
       <h2>Choose where to start.</h2>
-      <p class="lede">Options and pricing are shared at your consultation. Lymphatic Massage can be booked on its own.</p>
+      <p class="lede">Start with Body Shaping or Face and Decollete. Lymphatic Massage can be booked on its own.</p>
     </div>
     <div class="sess-grid">
       <div class="sess rv"><div class="ph"><img src="https://betterbranding.github.io/dripbar-pages/new-braunfels/site/assets/photos/tshape/body-shaping.webp" alt="The T-Shape 2 handpiece moving over a guest's thigh during a Body Shaping session" loading="lazy"></div><div class="in"><div class="row"><span>Body</span><span>About 60 min</span></div><h3>T-Shape Body Shaping</h3><p>Abdomen, thighs, hips, arms, and more. Helps firm skin and improve the appearance of cellulite and muscle tone.</p><a class="btn btn-lime" href="#book" data-tshape="tbody">Book Body Shaping</a></div></div>
@@ -1103,7 +1159,7 @@ h3{font-size:clamp(22px,2vw,27px);line-height:1.1;color:var(--teal)}
     </div>
     <div class="steps rv">
       <div class="step"><div class="num">1</div><div><h3>Book online</h3><p>Pick Body Shaping, Face and Decollete, or Lymphatic Massage below. Tell us it is your first T-Shape visit and we build the consultation into the same appointment.</p></div></div>
-      <div class="step"><div class="num">2</div><div><h3>Consultation</h3><p>Your provider reviews your goals and health history, maps the areas you care about, and recommends a series. Options and pricing are shared here.</p></div></div>
+      <div class="step"><div class="num">2</div><div><h3>Consultation</h3><p>Your provider reviews your goals and health history, maps the areas you care about, and recommends a series. Series options and pricing are shared here.</p></div></div>
       <div class="step"><div class="num">3</div><div><h3>Your session</h3><p>Lie back while the handpiece glides over the area with gentle suction and warmth. Many find it relaxing.</p></div></div>
       <div class="step"><div class="num">4</div><div><h3>After your session</h3><p>Drink water, keep moving, and book your next session on the way out.</p></div></div>
     </div>
@@ -1305,7 +1361,7 @@ h3{font-size:clamp(22px,2vw,27px);line-height:1.1;color:var(--teal)}
         <div><strong>Still have a question?</strong><a href="tel:+18307305304">Call (830) 730-5304</a> <a href="sms:+18309710044">or text (830) 971-0044</a></div>
       </div>
     </div>
-    <div class="faq-list"><details class="faq-item rv" open><summary>What is T-Shape 2?<span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">T-Shape 2 is a face and body sculpting device that combines low-level laser therapy, bipolar radiofrequency, endodermic massage with vacuum suction, and mesospheric deep therapeutic massage in one handpiece. Together these technologies help firm skin, improve the appearance of cellulite and muscle tone, temporarily reduce swelling, and help improve circulation, which can promote skin health. Individual results may vary.</div></details><details class="faq-item rv"><summary>Does it hurt?<span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">T-Shape 2 is designed to be comfortable. The handpiece glides over the skin with gentle suction and warmth from the radiofrequency, and many describe it as a warm, deep massage. Your provider adjusts intensity to your comfort throughout.</div></details><details class="faq-item rv"><summary>How many sessions will I need?<span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">T-Shape 2 is designed as a course of sessions rather than a one-time visit. Your provider recommends a full series based on your goals and the areas you want to focus on, and reviews progress along the way. Individual results may vary.</div></details><details class="faq-item rv"><summary>Do I need a consultation first?<span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">Yes, for your first Body Shaping or Face and Decollete session. When you book online, choose &quot;Yes, I need a consultation&quot; and the consultation is built into the same appointment, so you only come in once. Lymphatic Massage sessions do not require a consultation.</div></details><details class="faq-item rv"><summary>How does T-Shape 2 pair with medical weight loss?<span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">If you are on a GLP-1 weight management program, T-Shape 2 can help firm skin and improve the appearance of muscle tone as your body changes. Your provider can map out a plan that fits your weight loss timeline. Individual results may vary.</div></details><details class="faq-item rv"><summary>How much does T-Shape 2 cost?<span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">Your provider shares options and pricing at your consultation. Call (830) 730-5304 or text (830) 971-0044 with questions any time.</div></details><details class="faq-item rv"><summary>Where can I get T-Shape 2 in New Braunfels?<span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">At The DRIPBaR New Braunfels, 312 FM 306, Suite 112, New Braunfels, TX 78130. Guests from Canyon Lake, Seguin, San Marcos, Schertz, Cibolo, Garden Ridge, Bulverde, and the surrounding area are welcome.</div></details></div>
+    <div class="faq-list"><details class="faq-item rv" open><summary>What is T-Shape 2?<span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">T-Shape 2 is a face and body sculpting device that combines low-level laser therapy, bipolar radiofrequency, endodermic massage with vacuum suction, and mesospheric deep therapeutic massage in one handpiece. Together these technologies help firm skin, improve the appearance of cellulite and muscle tone, temporarily reduce swelling, and help improve circulation, which can promote skin health. Individual results may vary.</div></details><details class="faq-item rv"><summary>Does it hurt?<span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">T-Shape 2 is designed to be comfortable. The handpiece glides over the skin with gentle suction and warmth from the radiofrequency, and many describe it as a warm, deep massage. Your provider adjusts intensity to your comfort throughout.</div></details><details class="faq-item rv"><summary>How many sessions will I need?<span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">T-Shape 2 is designed as a course of sessions rather than a one-time visit. Your provider recommends a full series based on your goals and the areas you want to focus on, and reviews progress along the way. Individual results may vary.</div></details><details class="faq-item rv"><summary>Do I need a consultation first?<span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">Yes, for your first Body Shaping or Face and Decollete session. When you book online, choose &quot;Yes, I need a consultation&quot; and the consultation is built into the same appointment, so you only come in once. Lymphatic Massage sessions do not require a consultation.</div></details><details class="faq-item rv"><summary>How does T-Shape 2 pair with medical weight loss?<span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">If you are on a GLP-1 weight management program, T-Shape 2 can help firm skin and improve the appearance of muscle tone as your body changes. Your provider can map out a plan that fits your weight loss timeline. Individual results may vary.</div></details><details class="faq-item rv"><summary>How much does T-Shape 2 cost?<span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">Regular pricing is $349 per Body Shaping session, $249 per Face and Decollete session, and $199 per Lymphatic Massage session. <span data-lp="on">Launch pricing takes your first Body Shaping session to $149, or your first Face and Decollete session to $99, when you book by Friday, December 18. </span>Your first Body Shaping or Face and Decollete visit includes a consultation, where your provider recommends a series and shares series options and pricing. Call (830) 730-5304 or text (830) 971-0044 with questions any time.</div></details><details class="faq-item rv"><summary>Where can I get T-Shape 2 in New Braunfels?<span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans">At The DRIPBaR New Braunfels, 312 FM 306, Suite 112, New Braunfels, TX 78130. Guests from Canyon Lake, Seguin, San Marcos, Schertz, Cibolo, Garden Ridge, Bulverde, and the surrounding area are welcome.</div></details></div>
   </div>
 </section>
 <!-- FINAL CTA -->
@@ -1409,7 +1465,7 @@ const BOOKING = { default: B, shield: B+'?service=shield', 'nad-shot': B+'?servi
   document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 })();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is T-Shape 2?","acceptedAnswer":{"@type":"Answer","text":"T-Shape 2 is a face and body sculpting device that combines low-level laser therapy, bipolar radiofrequency, endodermic massage with vacuum suction, and mesospheric deep therapeutic massage in one handpiece. Together these technologies help firm skin, improve the appearance of cellulite and muscle tone, temporarily reduce swelling, and help improve circulation, which can promote skin health. Individual results may vary."}},{"@type":"Question","name":"Does it hurt?","acceptedAnswer":{"@type":"Answer","text":"T-Shape 2 is designed to be comfortable. The handpiece glides over the skin with gentle suction and warmth from the radiofrequency, and many describe it as a warm, deep massage. Your provider adjusts intensity to your comfort throughout."}},{"@type":"Question","name":"How many sessions will I need?","acceptedAnswer":{"@type":"Answer","text":"T-Shape 2 is designed as a course of sessions rather than a one-time visit. Your provider recommends a full series based on your goals and the areas you want to focus on, and reviews progress along the way. Individual results may vary."}},{"@type":"Question","name":"Do I need a consultation first?","acceptedAnswer":{"@type":"Answer","text":"Yes, for your first Body Shaping or Face and Decollete session. When you book online, choose \"Yes, I need a consultation\" and the consultation is built into the same appointment, so you only come in once. Lymphatic Massage sessions do not require a consultation."}},{"@type":"Question","name":"How does T-Shape 2 pair with medical weight loss?","acceptedAnswer":{"@type":"Answer","text":"If you are on a GLP-1 weight management program, T-Shape 2 can help firm skin and improve the appearance of muscle tone as your body changes. Your provider can map out a plan that fits your weight loss timeline. Individual results may vary."}},{"@type":"Question","name":"How much does T-Shape 2 cost?","acceptedAnswer":{"@type":"Answer","text":"Your provider shares options and pricing at your consultation. Call (830) 730-5304 or text (830) 971-0044 with questions any time."}},{"@type":"Question","name":"Where can I get T-Shape 2 in New Braunfels?","acceptedAnswer":{"@type":"Answer","text":"At The DRIPBaR New Braunfels, 312 FM 306, Suite 112, New Braunfels, TX 78130. Guests from Canyon Lake, Seguin, San Marcos, Schertz, Cibolo, Garden Ridge, Bulverde, and the surrounding area are welcome."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is T-Shape 2?","acceptedAnswer":{"@type":"Answer","text":"T-Shape 2 is a face and body sculpting device that combines low-level laser therapy, bipolar radiofrequency, endodermic massage with vacuum suction, and mesospheric deep therapeutic massage in one handpiece. Together these technologies help firm skin, improve the appearance of cellulite and muscle tone, temporarily reduce swelling, and help improve circulation, which can promote skin health. Individual results may vary."}},{"@type":"Question","name":"Does it hurt?","acceptedAnswer":{"@type":"Answer","text":"T-Shape 2 is designed to be comfortable. The handpiece glides over the skin with gentle suction and warmth from the radiofrequency, and many describe it as a warm, deep massage. Your provider adjusts intensity to your comfort throughout."}},{"@type":"Question","name":"How many sessions will I need?","acceptedAnswer":{"@type":"Answer","text":"T-Shape 2 is designed as a course of sessions rather than a one-time visit. Your provider recommends a full series based on your goals and the areas you want to focus on, and reviews progress along the way. Individual results may vary."}},{"@type":"Question","name":"Do I need a consultation first?","acceptedAnswer":{"@type":"Answer","text":"Yes, for your first Body Shaping or Face and Decollete session. When you book online, choose \"Yes, I need a consultation\" and the consultation is built into the same appointment, so you only come in once. Lymphatic Massage sessions do not require a consultation."}},{"@type":"Question","name":"How does T-Shape 2 pair with medical weight loss?","acceptedAnswer":{"@type":"Answer","text":"If you are on a GLP-1 weight management program, T-Shape 2 can help firm skin and improve the appearance of muscle tone as your body changes. Your provider can map out a plan that fits your weight loss timeline. Individual results may vary."}},{"@type":"Question","name":"How much does T-Shape 2 cost?","acceptedAnswer":{"@type":"Answer","text":"Regular pricing is $349 per Body Shaping session, $249 per Face and Decollete session, and $199 per Lymphatic Massage session. Your first Body Shaping or Face and Decollete visit includes a consultation, where your provider recommends a series and shares series options and pricing. Call (830) 730-5304 or text (830) 971-0044 with questions any time."}},{"@type":"Question","name":"Where can I get T-Shape 2 in New Braunfels?","acceptedAnswer":{"@type":"Answer","text":"At The DRIPBaR New Braunfels, 312 FM 306, Suite 112, New Braunfels, TX 78130. Guests from Canyon Lake, Seguin, San Marcos, Schertz, Cibolo, Garden Ridge, Bulverde, and the surrounding area are welcome."}}]}</script>
 
 <script>
 /* GitHub Pages preview only: keep site links inside the preview. Does nothing on the live domain. */
@@ -1462,10 +1518,12 @@ const BOOKING = { default: B, shield: B+'?service=shield', 'nad-shot': B+'?servi
   ];
   // type: drip | shot | consult | therapy | unsure ; ghl = option label in the calendar form's service dropdown ; cal = CALS key
   var S = {
-    tbody: {"name":"T-Shape Body Shaping","type":"therapy","img":"body-shaping","reg":"Ask about pricing","blurb":"Firm skin and improve the appearance of cellulite and muscle tone on the body","ghl":"","dur":"About 60 min","mins":60,"cal":"tshape-body","firstCal":"tshape-body-consult","firstMins":80},
-    tface: {"name":"T-Shape Face and Decollete","type":"therapy","img":"face-decollete","reg":"Ask about pricing","blurb":"Help firm the look of skin on the face, neck, and decollete","ghl":"","dur":"About 45 min","mins":45,"cal":"tshape-face","firstCal":"tshape-face-consult","firstMins":60},
-    tlymph: {"name":"T-Shape Lymphatic Massage","type":"therapy","img":"lymphatic-massage","reg":"Ask about pricing","blurb":"Mesospheric massage to support circulation and temporarily reduce swelling","ghl":"","dur":"About 30 min","mins":30,"cal":"tshape-lymph"}
+    tbody: {"name":"T-Shape Body Shaping","type":"therapy","img":"body-shaping","reg":"$349","blurb":"Firm skin and improve the appearance of cellulite and muscle tone on the body","ghl":"","dur":"About 60 min","mins":60,"cal":"tshape-body","firstCal":"tshape-body-consult","firstMins":80,"lpNote":"First visit $149 launch price"},
+    tface: {"name":"T-Shape Face and Decollete","type":"therapy","img":"face-decollete","reg":"$249","blurb":"Help firm the look of skin on the face, neck, and decollete","ghl":"","dur":"About 45 min","mins":45,"cal":"tshape-face","firstCal":"tshape-face-consult","firstMins":60,"lpNote":"First visit $99 launch price"},
+    tlymph: {"name":"T-Shape Lymphatic Massage","type":"therapy","img":"lymphatic-massage","reg":"$199","blurb":"Mesospheric massage to support circulation and temporarily reduce swelling","ghl":"","dur":"About 30 min","mins":30,"cal":"tshape-lymph"}
   };
+  var LP_END = Date.parse('2026-12-19T00:00:00-06:00'); // launch pricing pills show until launch day ends (CT)
+  if(Date.now() < LP_END){ Object.keys(S).forEach(function(k){ if(S[k].lpNote) S[k].note = S[k].lpNote; }); }
   var MAP = {
     tshape: ["tbody","tface","tlymph"]
   };
