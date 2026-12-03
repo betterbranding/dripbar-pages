@@ -829,12 +829,23 @@ const BOOKING = { 'default': 'https://dominion.dripbarsanantonio.com/booking', '
     a.href = BOOKING[key] || BOOKING.default;
   });
 })();
-// Utility bar: today's hours
+// Utility bar: today's hours (store date in Central time; holiday hours replace the weekly hours on those dates)
 (function(){
+  var h = ['10:00 am - 3:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','10:00 am - 4:00 pm'];
+  var hol = {'2026-12-24':["Christmas Eve",'10:00 am - 3:00 pm'],'2026-12-25':["Christmas Day",''],'2027-01-01':["New Year's Day",'10:00 am - 3:00 pm']};
+  var d = new Date(), dow = d.getDay(), key = d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  try {
+    var p = {};
+    new Intl.DateTimeFormat('en-US', {timeZone:'America/Chicago', year:'numeric', month:'2-digit', day:'2-digit', weekday:'short'}).formatToParts(d).forEach(function(x){ p[x.type] = x.value; });
+    var w = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);
+    if(w > -1 && p.year && p.month && p.day){ dow = w; key = p.year+'-'+p.month+'-'+p.day; }
+  } catch(e) {}
+  var x = hol[key];
+  window.dbToday = {dow: dow, date: key, holiday: x ? x[0] : '', hours: x ? (x[1] || 'Closed') : h[dow]};
   var el = document.getElementById('hours-today');
   if(!el) return;
-  var h = ['10:00 am - 3:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','10:00 am - 4:00 pm'];
-  el.textContent = h[new Date().getDay()];
+  el.textContent = window.dbToday.hours;
+  if(x && el.previousSibling && el.previousSibling.nodeType === 3) el.previousSibling.nodeValue = x[1] ? 'Holiday Hours: ' : x[0] + ': ';
 })();
 // Mobile menu
 (function(){
@@ -864,7 +875,7 @@ const BOOKING = { 'default': 'https://dominion.dripbarsanantonio.com/booking', '
 })();
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need an appointment?","acceptedAnswer":{"@type":"Answer","text":"Booking ahead is the best way to make sure a recliner and a nurse are ready for you. For same-day questions, call or text and we will check the schedule."}},{"@type":"Question","name":"Can I text instead of calling?","acceptedAnswer":{"@type":"Answer","text":"Absolutely. Text (210) 934-1090 with your question or to check availability. We reply during business hours."}},{"@type":"Question","name":"Do you have bilingual team members?","acceptedAnswer":{"@type":"Answer","text":"Yes. Many team members are bilingual, so just ask when you call, text, or check in."}},{"@type":"Question","name":"Are you hiring or open to partnerships?","acceptedAnswer":{"@type":"Answer","text":"We love hearing from local businesses, teams, and wellness professionals. Call or text and our team will connect you with the right person."}}]}</script>
-<script>(function(){var t=new Date().getDay();document.querySelectorAll('#hours tr').forEach(function(r){if(+r.getAttribute('data-day')===t)r.classList.add('today');});})();</script>
+<script>(function(){var T=window.dbToday||{dow:new Date().getDay()};document.querySelectorAll('#hours tr').forEach(function(r){if(+r.getAttribute('data-day')===T.dow){r.classList.add('today');if(T.holiday&&r.cells[1])r.cells[1].textContent=T.hours+' ('+T.holiday+')';}});})();</script>
 <script>
 /* GitHub Pages preview only: keep site links inside the preview. Does nothing on the live domain. */
 (function(){

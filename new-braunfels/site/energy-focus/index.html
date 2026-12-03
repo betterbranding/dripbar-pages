@@ -1026,12 +1026,23 @@ const BOOKING = { default: B, shield: B+'?service=shield', 'nad-shot': B+'?servi
     a.href = BOOKING[key] || BOOKING.default;
   });
 })();
-// Utility bar: today's hours
+// Utility bar: today's hours (store date in Central time; holiday hours replace the weekly hours on those dates)
 (function(){
+  var h = ['10:00 am - 3:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','9:00 am - 3:00 pm'];
+  var hol = {'2026-12-24':["Christmas Eve",'10:00 am - 3:00 pm'],'2026-12-25':["Christmas Day",''],'2027-01-01':["New Year's Day",'10:00 am - 3:00 pm']};
+  var d = new Date(), dow = d.getDay(), key = d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  try {
+    var p = {};
+    new Intl.DateTimeFormat('en-US', {timeZone:'America/Chicago', year:'numeric', month:'2-digit', day:'2-digit', weekday:'short'}).formatToParts(d).forEach(function(x){ p[x.type] = x.value; });
+    var w = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);
+    if(w > -1 && p.year && p.month && p.day){ dow = w; key = p.year+'-'+p.month+'-'+p.day; }
+  } catch(e) {}
+  var x = hol[key];
+  window.dbToday = {dow: dow, date: key, holiday: x ? x[0] : '', hours: x ? (x[1] || 'Closed') : h[dow]};
   var el = document.getElementById('hours-today');
   if(!el) return;
-  var h = ['10:00 am - 3:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','10:00 am - 6:00 pm','9:00 am - 3:00 pm'];
-  el.textContent = h[new Date().getDay()];
+  el.textContent = window.dbToday.hours;
+  if(x && el.previousSibling && el.previousSibling.nodeType === 3) el.previousSibling.nodeValue = x[1] ? 'Holiday Hours: ' : x[0] + ': ';
 })();
 // Mobile menu
 (function(){
