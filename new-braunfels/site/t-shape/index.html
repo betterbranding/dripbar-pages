@@ -567,6 +567,13 @@ h3{font-size:clamp(22px,2vw,27px);line-height:1.1;color:var(--teal)}
 .bw-summary small{display:block;font:500 11.5px/1 var(--pop);letter-spacing:.6px;text-transform:uppercase;color:var(--lime)}
 .bw-summary b{display:block;font:400 22px/1.05 var(--bebas);letter-spacing:.6px;margin-top:6px}
 .bw-summary span{display:block;font:400 12.5px/1.4 var(--pop);color:rgba(255,255,255,.7);margin-top:4px}
+/* visit price line in the summary + review step (Michael 12/21/26, scripts/tshape_visit_price.py) */
+.bw-vp{display:block;margin-top:8px;font:400 12.5px/1.45 var(--pop);color:rgba(255,255,255,.8)}
+.bw-vp:empty{display:none}
+.bw-summary .bw-vp strong,.bw-review .bw-vp strong{display:inline;font:600 17px/1.2 var(--pop);color:#fff;letter-spacing:0;margin:0}
+.bw-summary .bw-vp i,.bw-review .bw-vp i{font-style:normal;font-weight:600;color:var(--lime);white-space:nowrap}
+.bw-summary .bw-vp s,.bw-review .bw-vp s{color:rgba(255,255,255,.7);margin-left:2px;white-space:nowrap}
+.bw-summary .bw-vp em,.bw-review .bw-vp em{display:block;font-style:normal;margin-top:3px;color:rgba(255,255,255,.75)}
 .bw-side .help{position:relative;display:flex;align-items:center;gap:12px;font:500 13px/1.4 var(--pop);color:rgba(255,255,255,.75)}
 .bw-side .help a{color:#fff;font-weight:600;border-bottom:1px solid rgba(255,255,255,.35)}
 .bw-side .help .ico{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
@@ -1298,7 +1305,7 @@ html:not(.lp-ended) [data-lp="off"],html.lp-ended [data-lp="on"]{display:none!im
     </ol>
     <div class="bw-summary" id="bw-summary">
       <div class="pic" id="sum-pic"></div>
-      <div><small>Your visit</small><b id="sum-name"></b><span id="sum-meta"></span></div>
+      <div><small>Your visit</small><b id="sum-name"></b><span id="sum-meta"></span><div class="bw-vp" id="sum-price" aria-live="polite"></div></div>
     </div>
     <div class="help"><span class="ico"><svg><use href="#bwi-phone"/></svg></span><span>Prefer to talk? <a href="tel:+18307305304">Call (830) 730-5304 or text (830) 971-0044</a></span></div>
   </aside>
@@ -1352,7 +1359,7 @@ html:not(.lp-ended) [data-lp="off"],html.lp-ended [data-lp="on"]{display:none!im
       <p class="lede">A few details to hold your spot and send your confirmation.</p>
       <div class="bw-body">
         <form class="bw-form" id="bw-form" novalidate>
-          <div class="bw-review" id="bw-review"><div class="pic" id="rev-pic"></div><div><small>Booking</small><b id="rev-name"></b><span id="rev-meta"></span></div><button type="button" id="rev-change">Change</button></div>
+          <div class="bw-review" id="bw-review"><div class="pic" id="rev-pic"></div><div><small>Booking</small><b id="rev-name"></b><span id="rev-meta"></span><div class="bw-vp" id="rev-price"></div></div><button type="button" id="rev-change">Change</button></div>
           <div class="bw-field"><label for="f-first">First name</label><input id="f-first" name="first_name" type="text" autocomplete="given-name" placeholder="Jane" required><div class="msg">Please enter your first name.</div></div>
           <div class="bw-field"><label for="f-last">Last name</label><input id="f-last" name="last_name" type="text" autocomplete="family-name" placeholder="Smith" required><div class="msg">Please enter your last name.</div></div>
           <div class="bw-field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required><div class="msg">Please enter a valid email address.</div></div>
@@ -1623,6 +1630,22 @@ const BOOKING = { default: B, shield: B+'?service=shield', 'nad-shot': B+'?servi
   };
   var LP_END = Date.parse('2026-12-25T00:00:00-06:00'); // launch pricing pills show until the last promo day ends (CT)
   if(Date.now() < LP_END){ Object.keys(S).forEach(function(k){ if(S[k].lpNote) S[k].note = S[k].lpNote; }); }
+  /* VISIT PRICE (Michael 12/21/26): the summary and review step show what this visit costs. Launch price = first
+     Body/Face visit on or before the last launch day (Central day key), while LP_END has not passed. */
+  var LP_LAST_DAY = '2026-12-24', LP_LAST_LABEL = 'Thu, Dec 24';
+  var LP_PRICE = {tbody:'$149', tface:'$99'}, LP_PERK = {tbody:', plus a free Lymphatic Massage at a separate appointment'};
+  function visitPriceHTML(){
+    var k = state.service, s = k ? S[k] : null; if(!s || !/^\$\d/.test(s.reg||'')) return '';
+    var lp = (Date.now() < LP_END) ? (LP_PRICE[k]||'') : '';
+    function amt(p, tag, reg){ return '<strong>'+p+'</strong> <i>'+tag+'</i>'+(reg ? ' <s>Reg. '+reg+'</s>' : ''); }
+    function sub(t){ return '<em>'+t+'</em>'; }
+    if(!s.firstCal || state.firstVisit === 'no') return amt(s.reg, 'per session');
+    if(state.firstVisit === 'yes'){
+      if(lp && (!state.day || state.day <= LP_LAST_DAY)) return amt(lp, 'launch price', s.reg) + sub('Consultation included'+(LP_PERK[k]||'')+'.'+(state.day ? '' : ' For first visits through '+LP_LAST_LABEL+'.'));
+      return amt(s.reg, 'per session') + sub('Consultation included.'+(lp ? ' Launch pricing is for first visits through '+LP_LAST_LABEL+'.' : ''));
+    }
+    return amt(s.reg, 'per session') + (lp ? sub('First visit through '+LP_LAST_LABEL+': '+lp+' launch price, consultation included.') : '');
+  }
   var MAP = {
     tshape: ["tbody","tface","tlymph"]
   };
@@ -1655,7 +1678,7 @@ const BOOKING = { default: B, shield: B+'?service=shield', 'nad-shot': B+'?servi
     ncInputs[ncI].addEventListener('change', function () {
       state.firstVisit = this.value;
       var box = document.getElementById('bw-newclient'); if (box) { box.classList.remove('err'); box.classList.add('answered'); }
-      pickCalendar();
+      pickCalendar(); updateSummary();
       var cl = document.getElementById('cal-loading'); if (cl) cl.style.display = '';
       var dt = document.getElementById('bw-dt'); if (dt) dt.style.display = 'none';
       loadSlots(true);
@@ -1852,6 +1875,7 @@ const BOOKING = { default: B, shield: B+'?service=shield', 'nad-shot': B+'?servi
     $('#rev-pic').innerHTML = picHTML(s);
     $('#rev-name').textContent = s.name;
     $('#rev-meta').textContent = fmtDay(state.day,true)+' at '+fmtTime(state.slot)+' CT  /  '+goalById(state.goal).label;
+    var rp=$('#rev-price'); if(rp) rp.innerHTML = visitPriceHTML();
     $('#notes-preview').textContent = 'Goal: '+goalById(state.goal).label+'  |  Service: '+s.name;
     $('#book-err').classList.remove('show');
   }
@@ -1968,8 +1992,9 @@ const BOOKING = { default: B, shield: B+'?service=shield', 'nad-shot': B+'?servi
     sum.classList.add('show');
     if(state.service){
       var s=S[state.service]; $('#sum-pic').innerHTML = picHTML(s); $('#sum-name').textContent = s.name;
-      $('#sum-meta').textContent = (state.day&&state.slot) ? fmtDay(state.day,true)+' at '+fmtTime(state.slot)+' CT' : goalById(state.goal).label+' / '+metaText(s);
+      $('#sum-meta').textContent = (state.day&&state.slot) ? fmtDay(state.day,true)+' at '+fmtTime(state.slot)+' CT' : goalById(state.goal).label+' / '+s.dur;
     } else { var g=goalById(state.goal); $('#sum-pic').innerHTML='<span class="isq"><svg><use href="#'+g.icon+'"/></svg></span>'; $('#sum-name').textContent = g.label; $('#sum-meta').textContent='Now choose a service'; }
+    var vp=$('#sum-price'); if(vp) vp.innerHTML = state.service ? visitPriceHTML() : '';
   }
 
   /* ===== T-SHAPE: single goal, start on the session step; ?service=tbody|tface|tlymph deep-links ===== */
